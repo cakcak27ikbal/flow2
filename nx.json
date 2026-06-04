@@ -1,23 +1,42 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
-  "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
-    "production": ["default"],
-    "sharedGlobals": ["{workspaceRoot}/.github/workflows/ci.yml"]
+  "extends": "nx/presets/npm.json",
+  "npmScope": "flow2",
+  "sourceRoot": ".",
+  "projectNameAndRootFormat": "as-provided",
+  "defaultBase": "main",
+  "nxCloudUrl": "https://cloud.nx.app",
+  "defaultProject": "app-shell",
+  "generators": {
+    "@nx/react:application": {
+      "style": "css",
+      "linter": "eslint"
+    },
+    "@nx/react:library": {
+      "style": "css",
+      "linter": "eslint",
+      "unitTestRunner": "jest"
+    }
   },
   "plugins": [
     {
-      "plugin": "@nx/js/typescript",
+      "plugin": "@nx/react/plugin",
       "options": {
-        "typecheck": { "targetName": "typecheck" },
-        "build": {
-          "targetName": "build",
-          "configName": "tsconfig.lib.json",
-          "buildDepsName": "build-deps",
-          "watchDepsName": "watch-deps"
-        }
+        "startTargetName": "serve",
+        "buildTargetName": "build"
       }
     }
   ],
-  "nxCloudId": "68d422bbbd4038601a6603d2"
+  "targetDefaults": {
+    "build": {
+      "cache": true,
+      "dependsOn": ["^build"]
+    },
+    "lint": {
+      "cache": true
+    },
+    "test": {
+      "cache": true
+    }
+  }
 }
