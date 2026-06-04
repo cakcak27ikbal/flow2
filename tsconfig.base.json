@@ -1,21 +1,24 @@
 {
+  "compileOnSave": false,
   "compilerOptions": {
-    "composite": true,
-    "declarationMap": true,
-    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "downlevelIteration": true,
+    "outDir": "./dist/out-tsc",
     "importHelpers": true,
-    "isolatedModules": true,
-    "lib": ["es2022"],
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "noEmitOnError": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noUnusedLocals": true,
+    "target": "ES2020",
+    "module": "ESNext",
+    "lib": ["ES2020", "dom"],
     "skipLibCheck": true,
-    "strict": true,
-    "target": "es2022",
-    "customConditions": ["development"]
-  }
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@flow2/ui-components": ["packages/ui-components/src/index.ts"],
+      "@flow2/workflow-engine": ["packages/workflow-engine/src/index.ts"],
+      "@flow2/shared-utils": ["packages/shared-utils/src/index.ts"],
+      "@flow2/workspace-visualizer": ["packages/workspace-visualizer/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
 }
